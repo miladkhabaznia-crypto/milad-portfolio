@@ -1,0 +1,500 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Local Self-Hosted Font Declarations (DSGVO-Compliant: Zero External Requests) */
+@font-face {
+  font-family: "VazirmatnLocal";
+  src: local("Vazirmatn"), url("../fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VazirmatnLocal";
+  src: local("Vazirmatn Medium"), url("../fonts/Vazirmatn-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VazirmatnLocal";
+  src: local("Vazirmatn SemiBold"), url("../fonts/Vazirmatn-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VazirmatnLocal";
+  src: local("Vazirmatn Bold"), url("../fonts/Vazirmatn-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VazirmatnLocal";
+  src: local("Vazirmatn ExtraBold"), url("../fonts/Vazirmatn-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "VazirmatnLocal";
+  src: local("Vazirmatn Black"), url("../fonts/Vazirmatn-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Inter Latin + Latin-Ext (German Umlauts äöüß) */
+@font-face {
+  font-family: "InterLocal";
+  src: local("Inter"), url("../fonts/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: local("Inter"), url("../fonts/Inter-Ext-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: local("Inter Medium"), url("../fonts/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: local("Inter SemiBold"), url("../fonts/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: local("Inter Bold"), url("../fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: local("Inter Bold"), url("../fonts/Inter-Ext-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: local("Inter ExtraBold"), url("../fonts/Inter-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "InterLocal";
+  src: local("Inter Black"), url("../fonts/Inter-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Dual-Scale Structural Lapis & Architectural Bronze CAD Grid */
+.blueprint-bg {
+  background-color: #f8f7f4;
+  background-image:
+    linear-gradient(to right, rgba(22, 50, 91, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 50, 91, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(184, 134, 40, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 134, 40, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px;
+}
+.dark .blueprint-bg {
+  background-color: #08111e;
+  background-image:
+    linear-gradient(to right, rgba(93, 146, 201, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(93, 146, 201, 0.065) 1px, transparent 1px),
+    linear-gradient(to right, rgba(199, 155, 75, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(199, 155, 75, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 128px 128px, 128px 128px;
+}
+
+/* Prevent unintended horizontal overflow across narrow viewports without breaking position: sticky */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Mobile & Tablet Touch Ergonomics + Safe-Area Support (iOS/Android Notch & Home Bar) */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(184, 134, 40, 0.16);
+}
+#scroll-top-btn {
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+@supports (height: 100dvh) {
+  #legal-modal > div {
+    max-height: 88dvh;
+  }
+  #photo-lightbox img {
+    max-height: 82dvh;
+  }
+}
+
+/* Clean horizontal scrollbars for sheet tab strip */
+.sheet-strip {
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.sheet-strip > button {
+  scroll-snap-align: start;
+}
+.sheet-strip::-webkit-scrollbar {
+  height: 5px;
+}
+.sheet-strip::-webkit-scrollbar-thumb {
+  background: rgba(184, 134, 40, 0.4);
+  border-radius: 9999px;
+}
+
+/* Active navigation link highlight (Scroll-Spy) with Bronze underline */
+.nav-active {
+  color: #16325b !important;
+  position: relative;
+}
+.nav-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: #b88628;
+  border-radius: 9999px;
+}
+.dark .nav-active {
+  color: #e7d3aa !important;
+}
+.dark .nav-active::after {
+  background: #c79b4b;
+}
+
+/* Subtle Architectural Section Divider with Geometric Diamond Center */
+.arch-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+.arch-divider::before,
+.arch-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(184, 134, 40, 0.35), transparent);
+}
+.arch-divider > span {
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #b88628;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+.dark .arch-divider > span {
+  border-color: #c79b4b;
+}
+
+/* Subtle Geometric Compass & Rosette Hero Watermark */
+.hero-watermark {
+  pointer-events: none;
+  opacity: 0.055;
+}
+.dark .hero-watermark {
+  opacity: 0.075;
+}
+
+/* Double-line Architectural Portrait Ring */
+.portrait-arch-ring {
+  padding: 5px;
+  border: 1px solid rgba(184, 134, 40, 0.55);
+  background: linear-gradient(135deg, rgba(184, 134, 40, 0.12), rgba(22, 50, 91, 0.06));
+}
+.dark .portrait-arch-ring {
+  border-color: rgba(199, 155, 75, 0.5);
+  background: linear-gradient(135deg, rgba(199, 155, 75, 0.14), rgba(18, 130, 168, 0.1));
+}
+
+/* Executive Print / PDF CV Stylesheet */
+@media print {
+  header,
+  footer,
+  #scroll-top-btn,
+  #legal-modal,
+  #photo-lightbox,
+  .hero-watermark,
+  .arch-divider,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0e1f36 !important;
+    font-size: 11pt;
+  }
+  .blueprint-bg {
+    background-image: none !important;
+    background-color: #ffffff !important;
+  }
+  article {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+  section {
+    box-shadow: none !important;
+  }
+}
+
+/* Brand Logo Light/Dark Theme Switch */
+.brand-logo-wrap {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.brand-logo-light,
+.brand-logo-dark {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+}
+.brand-logo-light {
+  display: block;
+}
+.brand-logo-dark {
+  display: none;
+}
+.dark .brand-logo-light {
+  display: none;
+}
+.dark .brand-logo-dark {
+  display: block;
+}
+@media print {
+  .brand-logo-light {
+    display: block !important;
+  }
+  .brand-logo-dark {
+    display: none !important;
+  }
+}
+
+/* Modern Architectural 3D Coverflow Carousel (Zero External Libraries, RTL/LTR & Touch Ready) */
+.cf-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(240px, 52vw, 430px);
+  perspective: 1200px;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.cf-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(76%, 620px);
+  height: 88%;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
+  will-change: transform, opacity;
+  cursor: pointer;
+  border: 1.5px solid rgba(184, 134, 40, 0.25);
+  background: #0e1f36;
+}
+.cf-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.cf-slide[data-pos="center"] {
+  transform: translate(-50%, -50%) translateZ(0) scale(1);
+  opacity: 1;
+  z-index: 30;
+  filter: none;
+  border-color: rgba(184, 134, 40, 0.72);
+  box-shadow: 0 22px 45px -16px rgba(14, 31, 54, 0.48), 0 0 0 1px rgba(184, 134, 40, 0.22);
+}
+.dark .cf-slide[data-pos="center"] {
+  border-color: rgba(199, 155, 75, 0.78);
+  box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(199, 155, 75, 0.28);
+}
+.cf-slide[data-pos="left"] {
+  transform: translate(-112%, -50%) scale(0.82) rotateY(18deg);
+  opacity: 0.56;
+  z-index: 20;
+  filter: brightness(0.72) saturate(0.85);
+  box-shadow: 0 14px 28px -12px rgba(14, 31, 54, 0.32);
+}
+.cf-slide[data-pos="right"] {
+  transform: translate(12%, -50%) scale(0.82) rotateY(-18deg);
+  opacity: 0.56;
+  z-index: 20;
+  filter: brightness(0.72) saturate(0.85);
+  box-shadow: 0 14px 28px -12px rgba(14, 31, 54, 0.32);
+}
+.cf-slide[data-pos="left"]:hover,
+.cf-slide[data-pos="right"]:hover {
+  opacity: 0.82;
+  filter: brightness(0.92);
+}
+.cf-slide[data-pos="far-left"] {
+  transform: translate(-155%, -50%) scale(0.66) rotateY(24deg);
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.cf-slide[data-pos="far-right"] {
+  transform: translate(55%, -50%) scale(0.66) rotateY(-24deg);
+  opacity: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.cf-slide[data-pos="hidden"] {
+  transform: translate(-50%, -50%) scale(0.55);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.cf-zoom-pill {
+  position: absolute;
+  bottom: 0.75rem;
+  inset-inline-end: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.75rem;
+  background: rgba(14, 31, 54, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid rgba(199, 155, 75, 0.45);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+.cf-slide[data-pos="center"]:hover .cf-zoom-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (max-width: 639px) {
+  .cf-slide {
+    width: 82%;
+    height: 86%;
+  }
+  .cf-slide[data-pos="left"] {
+    transform: translate(-122%, -50%) scale(0.84) rotateY(10deg);
+    opacity: 0.42;
+  }
+  .cf-slide[data-pos="right"] {
+    transform: translate(22%, -50%) scale(0.84) rotateY(-10deg);
+    opacity: 0.42;
+  }
+  .cf-slide[data-pos="center"] .cf-zoom-pill {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+}
+.cf-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.88);
+  color: #16325b;
+  border: 1px solid rgba(184, 134, 40, 0.45);
+  box-shadow: 0 8px 20px -6px rgba(14, 31, 54, 0.3);
+  backdrop-filter: blur(8px);
+  font-size: 1.35rem;
+  font-weight: 900;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.cf-nav-btn:hover {
+  background: #16325b;
+  color: #ffffff;
+  border-color: #c79b4b;
+  transform: translateY(-50%) scale(1.06);
+}
+.dark .cf-nav-btn {
+  background: rgba(13, 25, 43, 0.86);
+  color: #e7d3aa;
+  border-color: rgba(199, 155, 75, 0.5);
+}
+.dark .cf-nav-btn:hover {
+  background: #b88628;
+  color: #08111e;
+}
+.cf-nav-prev {
+  left: 0.65rem;
+}
+.cf-nav-next {
+  right: 0.65rem;
+}
+.cf-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: rgba(22, 50, 91, 0.22);
+  transition: width 0.28s ease, background-color 0.28s ease;
+  flex-shrink: 0;
+}
+.dark .cf-dot {
+  background: rgba(199, 155, 75, 0.28);
+}
+.cf-dot[data-active="true"] {
+  width: 1.5rem;
+  background: #b88628;
+}
+.dark .cf-dot[data-active="true"] {
+  background: #c79b4b;
+}
+.cf-dots-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.375rem;
+  overflow-x: auto;
+  max-width: min(26rem, 52vw);
+  padding: 0.25rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.cf-dots-track::-webkit-scrollbar {
+  display: none;
+}
+
+

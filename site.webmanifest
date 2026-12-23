@@ -1,0 +1,27 @@
+{
+  "name": "Milad Khabaz Nia — Civil Engineer (B.Sc.) | IK-Bau NRW",
+  "short_name": "Milad Khabaz Nia",
+  "description": "Trilingual Civil & Structural Engineering Portfolio (FA / EN / DE) — Tragwerksplanung, 3D Steel Modeling (Advance Steel / BIM), and 15+ years of construction execution & project management.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#16325b",
+  "icons": [
+    {
+      "src": "./favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
