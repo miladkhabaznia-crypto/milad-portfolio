@@ -11,4 +11,7 @@
 8. **Real-Time Queue Capture:** Whenever a task, follow-up, or idea is raised or deferred in chat, immediately persist it to `asautoengine-skills-hub/state/pending_queue.json` (DSGVO-safe, no PII/secrets) so nothing is lost if the chat is closed or deleted. Never use Google Calendar.
 9. **Proactive Blind-Spot Check:** Before proposing or coding any plan, proactively check for portability (multi-PC/cloud paths), data-loss risks, edge cases, and missing project links without waiting for the user to ask.
 10. **Latest Project Context:** Read `asautoengine-skills-hub/config/projects_registry.json` (`latest_context_ref` + `subgroup`) first so work always uses the latest state of the active project/subgroup.
-11. **3-Line Persian Action Footer:** When tasks are open/pending or executing multi-step work, end replies with a 3-line Persian card: `۱. انجام شد:` (max 1 line) | `۲. معوق/منتظر دستور:` (numbered) | `۳. اقدام سریع:` (`1 اجرا | 2 بعداً | 3 بایگانی`).
+11. **3-Line Persian Action Footer:** When tasks are open/pending or executing multi-step work, end replies with 3 separate Markdown bullet lines in pure Persian (no backticks, no English words inside the card to avoid RTL/LTR scrambling):
+    - **انجام شد:** (خلاصه یک‌خطی به فارسی ساده)
+    - **منتظر دستور:** (فهرست شماره‌دار فارسی یا «موردی نیست»)
+    - **اقدام سریع:** ۱) اجرا | ۲) بعداً | ۳) بایگانی
