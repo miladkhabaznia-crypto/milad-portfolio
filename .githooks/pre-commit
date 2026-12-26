@@ -1,0 +1,7 @@
+#!/bin/sh
+ROOT="$(git rev-parse --show-toplevel)"
+if [ -x "$HOME/.gemini/zero-token-check.sh" ]; then
+  "$HOME/.gemini/zero-token-check.sh" "$ROOT"
+  exit $?
+fi
+exit 0

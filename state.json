@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "classification": "PersonalIP",
+  "project_id": "milad-portfolio",
+  "subgroup": "portfolio_web",
+  "repo": "github:miladkhabaznia-crypto/milad-portfolio",
+  "updated_utc": "2026-12-26T19:48:00Z",
+  "status": "active",
+  "priority": "P2",
+  "stack": ["html", "css", "javascript"],
+  "guards": {
+    "zero_token_check": true,
+    "pre_commit_hook": ".githooks/pre-commit"
+  },
+  "next_action": "Integrate desktop-docs technical brief and deploy updates as needed."
+}
