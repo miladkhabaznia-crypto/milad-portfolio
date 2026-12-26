@@ -15,3 +15,4 @@
     - **انجام شد:** (خلاصه یک‌خطی به فارسی ساده)
     - **منتظر دستور:** (فهرست شماره‌دار فارسی یا «موردی نیست»)
     - **اقدام سریع:** ۱) اجرا | ۲) بعداً | ۳) بایگانی
+12. **Proof-Before-Done Gate (Zero-Tolerance):** Never report a task or fix as "done" from memory. Before replying, run and verify actual machine proof: `dotnet test`/`node --check`/HTTP `200`, `rg` confirming the exact new handler/code exists in the target file, and UTF-8 BOM on Windows PowerShell `.ps1` files with Persian text.
