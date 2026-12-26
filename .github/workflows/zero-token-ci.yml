@@ -1,0 +1,65 @@
+name: Zero-Token Machine Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  machine-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run zero-token machine checks
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+
+          root = "."
+          skip = {".git", "node_modules", "dist", "bin", "obj", ".venv", "__pycache__", "skills", ".agents"}
+          allowed_md = {"GEMINI.md", "README.md", "SKILL.md"}
+          errors = []
+
+          for req in ("GEMINI.md", ".geminiignore", ".githooks/pre-commit"):
+              if not os.path.exists(req):
+                  errors.append(f"Missing required file: {req}")
+
+          if not (os.path.exists("state.json") or os.path.exists("active_state.json")):
+              errors.append("Missing machine state file (state.json or active_state.json)")
+
+          js_files, py_files = [], []
+          for dp, dn, fn in os.walk(root):
+              dn[:] = [d for d in dn if d not in skip]
+              for f in fn:
+                  p = os.path.join(dp, f)
+                  if f.endswith(".md") and f not in allowed_md:
+                      errors.append(f"Forbidden prose .md file: {p}")
+                  elif f.endswith(".json"):
+                      try:
+                          with open(p, "r", encoding="utf-8-sig") as fh:
+                              json.load(fh)
+                      except Exception as e:
+                          errors.append(f"Invalid JSON {p}: {e}")
+                  elif f.endswith(".ps1"):
+                      raw = open(p, "rb").read()
+                      if any(b > 127 for b in raw) and not raw.startswith(b"\xef\xbb\xbf"):
+                          errors.append(f"Missing UTF-8 BOM on {p}")
+                  elif f.endswith((".js", ".mjs")):
+                      js_files.append(p)
+                  elif f.endswith(".py"):
+                      py_files.append(p)
+
+          for p in js_files:
+              r = subprocess.run(["node", "--check", p], capture_output=True, text=True)
+              if r.returncode != 0:
+                  errors.append(f"JS syntax error in {p}: {r.stderr.strip()}")
+
+          for p in py_files:
+              r = subprocess.run([sys.executable, "-m", "py_compile", p], capture_output=True, text=True)
+              if r.returncode != 0:
+                  errors.append(f"Python syntax error in {p}: {r.stderr.strip()}")
+
+          if errors:
+              print(json.dumps({"verdict": "FAIL", "errors": errors}, indent=2))
+              sys.exit(1)
+          print(json.dumps({"verdict": "PASS", "js_checked": len(js_files), "py_checked": len(py_files)}))
+          PY
