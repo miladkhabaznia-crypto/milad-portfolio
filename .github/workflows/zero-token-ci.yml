@@ -16,7 +16,7 @@ jobs:
 
           root = "."
           skip = {".git", "node_modules", "dist", "bin", "obj", ".venv", "__pycache__", "skills", ".agents"}
-          allowed_md = {"GEMINI.md", "README.md", "SKILL.md"}
+          allowed_md = {"GEMINI.md", "SKILL.md"}
           dsgvo_excluded = {
               "DatenschutzGuard.ps1", "DatenschutzScanner.cs", "ASAutoEngineTests.cs",
               "pre-commit.ps1", "Invoke-ReleaseGate.ps1", "zero-token-ci.yml", "rules.json"
