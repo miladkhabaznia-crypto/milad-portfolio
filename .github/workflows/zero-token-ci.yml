@@ -9,14 +9,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run zero-token machine checks
+      - name: Run zero-token machine & Datenschutz checks
         run: |
           python3 - <<'PY'
-          import json, os, subprocess, sys
+          import json, os, re, subprocess, sys
 
           root = "."
           skip = {".git", "node_modules", "dist", "bin", "obj", ".venv", "__pycache__", "skills", ".agents"}
           allowed_md = {"GEMINI.md", "README.md", "SKILL.md"}
+          dsgvo_excluded = {
+              "DatenschutzGuard.ps1", "DatenschutzScanner.cs", "ASAutoEngineTests.cs",
+              "pre-commit.ps1", "Invoke-ReleaseGate.ps1", "zero-token-ci.yml", "rules.json"
+          }
+          dsgvo_patterns = {
+              "PRIVATE_KEY": re.compile(r"BEGIN (?:RSA|EC|OPENSSH|PRIVATE) KEY"),
+              "GITHUB_TOKEN": re.compile(r"ghp_[A-Za-z0-9]{36}"),
+              "UNC_PATH": re.compile(r"\\\\[A-Za-z0-9._-]+\\[A-Za-z0-9._$-]+"),
+          }
+          scan_exts = {".json", ".ps1", ".py", ".js", ".mjs", ".ts", ".tsx", ".cs", ".yml", ".yaml", ".sh", ".bat"}
           errors = []
 
           for req in ("GEMINI.md", ".geminiignore", ".githooks/pre-commit"):
@@ -48,6 +58,15 @@ jobs:
                   elif f.endswith(".py"):
                       py_files.append(p)
 
+                  if f not in dsgvo_excluded and any(f.endswith(ext) for ext in scan_exts):
+                      try:
+                          txt = open(p, "r", encoding="utf-8-sig", errors="ignore").read()
+                          for k, rx in dsgvo_patterns.items():
+                              if rx.search(txt):
+                                  errors.append(f"Datenschutz/{k} match in {p}")
+                      except OSError:
+                          pass
+
           for p in js_files:
               r = subprocess.run(["node", "--check", p], capture_output=True, text=True)
               if r.returncode != 0:
@@ -61,5 +80,5 @@ jobs:
           if errors:
               print(json.dumps({"verdict": "FAIL", "errors": errors}, indent=2))
               sys.exit(1)
-          print(json.dumps({"verdict": "PASS", "js_checked": len(js_files), "py_checked": len(py_files)}))
+          print(json.dumps({"verdict": "PASS", "js_checked": len(js_files), "py_checked": len(py_files), "dsgvo": "clean"}))
           PY
