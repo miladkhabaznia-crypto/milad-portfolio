@@ -337,4 +337,17 @@ window.addEventListener("DOMContentLoaded", () => {
   setLanguage(initialLang, false);
   syncViewWithHash();
   updateScrollSpy();
+
+  const emailEl = document.getElementById("contact-email-value");
+  if (emailEl) {
+    const u = "kontakt";
+    const d = ["miladkhabaznia", "com"].join(".");
+    const addr = `${u}@${d}`;
+    const link = document.createElement("a");
+    link.href = `mailto:${addr}`;
+    link.textContent = addr;
+    link.className = "hover:text-steel-600 dark:hover:text-bronze-300 transition break-all";
+    emailEl.textContent = "";
+    emailEl.appendChild(link);
+  }
 });
