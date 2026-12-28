@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Run zero-token machine & Datenschutz checks
         run: |
           python3 - <<'PY'
@@ -76,6 +78,24 @@ jobs:
               r = subprocess.run([sys.executable, "-m", "py_compile", p], capture_output=True, text=True)
               if r.returncode != 0:
                   errors.append(f"Python syntax error in {p}: {r.stderr.strip()}")
+
+          # Cache-busting ?v= guard for js/ and assets/
+          if os.path.exists("index.html") and subprocess.run(["git", "rev-parse", "--verify", "HEAD~1"], capture_output=True).returncode == 0:
+              diff_res = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True)
+              changed = [line.strip() for line in diff_res.stdout.splitlines() if line.strip().startswith(("js/", "assets/"))]
+              if changed:
+                  cur_html = open("index.html", "r", encoding="utf-8-sig").read()
+                  prev_html_res = subprocess.run(["git", "show", "HEAD~1:index.html"], capture_output=True, text=True)
+                  prev_html = prev_html_res.stdout if prev_html_res.returncode == 0 else ""
+                  for cf in changed:
+                      rx = re.compile(re.escape(cf) + r"(?:\?v=([^\"'\s>]+))?")
+                      cur_m = rx.search(cur_html)
+                      if cur_m:
+                          cur_v = cur_m.group(1)
+                          prev_m = rx.search(prev_html)
+                          prev_v = prev_m.group(1) if prev_m else None
+                          if not cur_v or cur_v == prev_v:
+                              errors.append(f"Cache-busting ?v= not bumped in index.html for changed file: {cf}")
 
           if errors:
               print(json.dumps({"verdict": "FAIL", "errors": errors}, indent=2))
