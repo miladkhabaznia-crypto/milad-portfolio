@@ -293,30 +293,21 @@ let touchStartX = 0;
 let touchStartY = 0;
 const lightboxEl = document.getElementById("photo-lightbox");
 if (lightboxEl) {
-  lightboxEl.addEventListener(
-    "touchstart",
-    (e) => {
-      if (e.changedTouches && e.changedTouches.length === 1) {
-        touchStartX = e.changedTouches[0].clientX;
-        touchStartY = e.changedTouches[0].clientY;
-      }
-    },
-    { passive: true }
-  );
-  lightboxEl.addEventListener(
-    "touchend",
-    (e) => {
-      if (!e.changedTouches || e.changedTouches.length !== 1) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        const isRtl = (i18n[currentLang] || i18n.fa).dir === "rtl";
-        if (dx < 0) stepLightbox(isRtl ? -1 : 1);
-        else stepLightbox(isRtl ? 1 : -1);
-      }
-    },
-    { passive: true }
-  );
+  lightboxEl.addEventListener("touchstart", (e) => {
+    if (e.changedTouches && e.changedTouches.length === 1) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }
+  }, { passive: true });
+  lightboxEl.addEventListener("touchend", (e) => {
+    if (!e.changedTouches || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      const isRtl = (i18n[currentLang] || i18n.fa).dir === "rtl";
+      stepLightbox(dx < 0 ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1));
+    }
+  }, { passive: true });
 }
 
 // Auto-close mobile drawer when switching to desktop width or tapping outside header
