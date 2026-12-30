@@ -1,0 +1,30 @@
+name: monthly-zero-token-audit
+
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monthly-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax check all JS/MJS files
+        run: |
+          find . -path './.git' -prune -o \( -name '*.js' -o -name '*.mjs' \) -type f -print0 | xargs -0 -r -n1 node --check
+      - name: Scan for oversized files (> 2MB)
+        run: |
+          LARGE=$(find . -path './.git' -prune -o -type f -size +2M -print)
+          if [ -n "$LARGE" ]; then
+            echo "Oversized files detected:"
+            echo "$LARGE"
+            exit 1
+          fi
+          echo "No oversized files found."
