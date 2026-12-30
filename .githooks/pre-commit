@@ -1,7 +1,20 @@
 #!/bin/sh
-ROOT="$(git rev-parse --show-toplevel)"
-if [ -x "$HOME/.gemini/zero-token-check.sh" ]; then
-  "$HOME/.gemini/zero-token-check.sh" "$ROOT"
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+if [ -x "$REPO_ROOT/scripts/zero-token-check.sh" ]; then
+  "$REPO_ROOT/scripts/zero-token-check.sh" "$REPO_ROOT"
   exit $?
 fi
-exit 0
+if [ -n "${AS_SKILLS_HUB_ROOT:-}" ] && [ -x "$AS_SKILLS_HUB_ROOT/scripts/zero-token-check.sh" ]; then
+  "$AS_SKILLS_HUB_ROOT/scripts/zero-token-check.sh" "$REPO_ROOT"
+  exit $?
+fi
+if [ -x "$REPO_ROOT/../asautoengine-skills-hub/scripts/zero-token-check.sh" ]; then
+  "$REPO_ROOT/../asautoengine-skills-hub/scripts/zero-token-check.sh" "$REPO_ROOT"
+  exit $?
+fi
+if [ -x "$HOME/.gemini/zero-token-check.sh" ]; then
+  "$HOME/.gemini/zero-token-check.sh" "$REPO_ROOT"
+  exit $?
+fi
+echo "FAIL-CLOSED: zero-token-check.sh not found (checked repo, AS_SKILLS_HUB_ROOT, sibling hub, and ~/.gemini)" >&2
+exit 1
