@@ -13,6 +13,7 @@ jobs:
           fetch-depth: 2
       - name: Run zero-token machine & Datenschutz checks
         run: |
+          sh -n .githooks/pre-commit
           python3 - <<'PY'
           import json, os, re, subprocess, sys
 
